@@ -19,5 +19,3 @@ Following topics are covered as part of the course and documentation.
 - Disk and Storage management in Kali Linux
 
 Please refer to the folders at the root level of this repository to go through the documentation. 
-
-Note: Original Repo Link (https://github.com/iam-veeramalla/ultimate-linux-guide)
