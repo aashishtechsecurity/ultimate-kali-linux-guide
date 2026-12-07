@@ -1,64 +1,81 @@
-# Setup Linux Environment on Windows and MacOS
+# Setup Kali Linux Environment on Windows and macOS
 
-There are multiple ways to setup a Linux environment on a Windows or Mac machines such as `cloud vm`, `wsl2`, `virtualbox`, `Hyperkit` e.t.c.,. However what I would recommend is using a container as a Linux environment.
+There are multiple ways to set up a Linux environment on Windows or macOS machines, such as `cloud VM`, `WSL2`, `VirtualBox`, `HyperKit`, etc. However, what I recommend is using a Docker container as a Linux environment.
 
-Just install Docker desktop, run the below command and create linux container of any distribution without worrying about the cost and connectivity issues.
+Just install Docker Desktop, run the below command, and create a Kali Linux container without worrying about VM costs or maintaining a separate operating system.
 
-### Docker Command to Run Ubuntu Linux Container in windows host (Persistent & Long-Term) 
+### Docker Command to Run Kali Linux Container on Windows Host (Persistent & Long-Term)
 
-- Create a folder with name `ubuntu-data` in your downloads folder.
+- Create a folder named `kali-data` in your Downloads folder.
+- Run the below command in PowerShell, updating your Windows username if required.
 
-- Then run the below command in `poweshell` updating your `username`.
-
-```bash
+```powershell
 docker run -dit `
-  --name ubuntu-container `
-  --hostname ubuntu-dev `
+  --name kali-container `
+  --hostname kali-dev `
   --restart unless-stopped `
   --cpus="2" `
   --memory="4g" `
-  --mount type=bind,source="C:/Users/Monica Korla/Downloads/ubuntu-container",target=/data `
-  -v /var/run/docker.sock:/var/run/docker.sock `
+  --mount type=bind,source="$HOME/Downloads/kali-data",target=/data `
   -p 2222:22 `
   -p 8080:80 `
   --env TZ=Asia/Kolkata `
-  --env LANG=en_US.UTF-8 `
-  ubuntu:latest /bin/bash              
+  --env LANG=C.UTF-8 `
+  kalilinux/kali-rolling /bin/bash
 ```
 
-### Docker Command to Run Ubuntu Linux Container in mac or linux host (Persistent & Long-Term) 
+### Docker Command to Run Kali Linux Container on macOS or Linux Host (Persistent & Long-Term)
+
+- Create a folder named `kali-data` in your Downloads folder.
+
+```bash
+mkdir -p ~/Downloads/kali-data
+```
+
+- Run the following command:
 
 ```bash
 docker run -dit \
-  --name ubuntu-container \
-  --hostname ubuntu-dev \
+  --name kali-container \
+  --hostname kali-dev \
   --restart unless-stopped \
   --cpus="2" \
   --memory="4g" \
-  --mount type=bind,source=/tmp/ubuntu-data,target=/data \
-  -v /var/run/docker.sock:/var/run/docker.sock \
+  --mount type=bind,source="$HOME/Downloads/kali-data",target=/data \
   -p 2222:22 \
   -p 8080:80 \
   --env TZ=Asia/Kolkata \
-  --env LANG=en_US.UTF-8 \
-  ubuntu:latest /bin/bash
-                 
+  --env LANG=C.UTF-8 \
+  kalilinux/kali-rolling /bin/bash
 ```
 
-## Explanation of Each Parameter
+### Explanation of Each Parameter
 
 | Parameter | Description |
-|-----------|-------------|
-| `-dit` | Runs the container in **detached (-d)**, **interactive (-i)**, and **terminal (-t)** mode. |
-| `--name ubuntu-container` | Assigns a name to the container for easy management. |
-| `--hostname ubuntu-dev` | Sets the container’s hostname. |
-| `--restart unless-stopped` | Ensures the container restarts automatically unless manually stopped. |
-| `--cpus="2"` | Limits the container to **2 CPU cores**. |
-| `--memory="4g"` | Allocates **4GB RAM** to the container. |
-| `--mount type=bind,source=C:/ubuntu-data,target=/data` | **Mounts a folder** from Windows into the container to persist data. |
-| `-v /var/run/docker.sock:/var/run/docker.sock` | Allows running Docker commands inside the container (optional). |
-| `-p 2222:22` | Maps port **2222** on the host to **22** (SSH) inside the container. |
-| `-p 8080:80` | Maps port **8080** on the host to **80** (for web services). |
-| `--env TZ=Asia/Kolkata` | Sets the **timezone** (modify based on your location). |
-| `--env LANG=en_US.UTF-8` | Sets the **language** settings inside the container. |
-| `ubuntu:latest /bin/bash` | Uses the latest **Ubuntu** image and runs Bash shell. |
+|---|---|
+| `-dit` | Runs the container in detached (-d), interactive (-i), and terminal (-t) mode. |
+| `--name kali-container` | Assigns a name to the container for easy management. |
+| `--hostname kali-dev` | Sets the container's hostname. |
+| `--restart unless-stopped` | Automatically restarts the container unless manually stopped. |
+| `--cpus="2"` | Limits the container to 2 CPU cores. |
+| `--memory="4g"` | Limits the container to 4GB RAM. |
+| `--mount type=bind,source=...,target=/data` | Mounts a host folder inside the container to persist data. |
+| `-p 2222:22` | Maps host port 2222 to container port 22 (SSH). |
+| `-p 8080:80` | Maps host port 8080 to container port 80 (web services). |
+| `--env TZ=Asia/Kolkata` | Sets the timezone. |
+| `--env LANG=C.UTF-8` | Sets the language environment. |
+| `kalilinux/kali-rolling /bin/bash` | Uses the official Kali Linux Rolling Docker image and runs Bash. |
+
+### Access Kali Linux Container
+
+```bash
+docker exec -it kali-container /bin/bash
+```
+
+### Update Kali Linux
+
+```bash
+apt update && apt full-upgrade -y
+```
+
+**Note:** SSH and web services are not installed or started by default. Their ports are mapped for optional future configuration. Only files stored inside `/data` persist on the host.
