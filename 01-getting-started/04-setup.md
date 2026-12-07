@@ -79,3 +79,131 @@ apt update && apt full-upgrade -y
 ```
 
 **Note:** SSH and web services are not installed or started by default. Their ports are mapped for optional future configuration. Only files stored inside `/data` persist on the host.
+
+## Access Kali Linux Shell from Windows CMD / PowerShell
+
+After creating your Kali Linux Docker container, you can access its terminal directly from Windows Command Prompt or PowerShell.
+
+### 1. Check Existing Containers
+
+```bash
+docker ps -a
+```
+
+This displays all running and stopped containers.
+
+### 2. Start Kali Linux Container
+
+If your container is stopped, start it using:
+
+```bash
+docker start kali-container
+```
+
+### 3. Access Kali Linux Shell
+
+Execute the following command to enter the Kali Linux Bash terminal:
+
+```bash
+docker exec -it kali-container /bin/bash
+```
+
+You should now have interactive shell access to Kali Linux.
+
+### 4. Verify Kali Linux Installation
+
+```bash
+cat /etc/os-release
+```
+
+Check the hostname:
+
+```bash
+hostname
+```
+
+### 5. Update Kali Linux
+
+Inside the Kali Linux terminal, execute:
+
+```bash
+apt update && apt full-upgrade -y
+```
+
+---
+
+## Troubleshooting
+
+### Issue 1: Container Name Already in Use
+
+**Error:**
+
+```text
+Conflict. The container name "/kali-container" is already in use.
+```
+
+**Reason:**
+
+A container with the name `kali-container` already exists. Docker does not allow multiple containers with the same name.
+
+**Solution:**
+
+Instead of creating another container, start the existing container:
+
+```bash
+docker start kali-container
+```
+
+Then access its shell:
+
+```bash
+docker exec -it kali-container /bin/bash
+```
+
+### Issue 2: Container Is Already Running
+
+If the container is already running, you don't need to start it again.
+
+Simply execute:
+
+```bash
+docker exec -it kali-container /bin/bash
+```
+
+### Issue 3: Container Is Stopped
+
+Check the container status:
+
+```bash
+docker ps -a
+```
+
+Start the container:
+
+```bash
+docker start kali-container
+```
+
+Access Kali Linux:
+
+```bash
+docker exec -it kali-container /bin/bash
+```
+
+---
+
+## Quick Access Commands
+
+You can use these two commands whenever you want to access Kali Linux.
+
+```bash
+docker start kali-container
+
+docker exec -it kali-container /bin/bash
+```
+
+**That's it!** Your Kali Linux environment is ready to use directly from Windows CMD or PowerShell.
+
+**Note:** If the container is already running, execute only the second command.
+
+Happy Hacking! 🐉
