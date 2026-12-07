@@ -110,20 +110,6 @@ Security professionals use Linux for:
 - Kali Linux
 - Parrot Security OS
 
-## Summary
-
-Linux is an open-source, Unix-like operating system kernel that forms the foundation of many operating systems and computing environments.
-
-Understanding Linux fundamentals is an important first step toward learning system administration, networking, and cybersecurity.
-
-### Further Reading
-
-- https://www.kernel.org/
-- https://www.gnu.org/gnu/linux-and-gnu.en.html
-- https://www.linux.org/
-
-
-
 # Linux vs Windows
 
 ## Introduction
