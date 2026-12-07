@@ -100,16 +100,6 @@ Security professionals use Linux for:
 - Log analysis
 - Incident response
 
-## Popular Linux Distributions
-
-- Ubuntu
-- Debian
-- Fedora
-- Arch Linux
-- Linux Mint
-- Kali Linux
-- Parrot Security OS
-
 # Linux vs Windows
 
 ## Introduction
